@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invest-Live — Live Market &amp; Sports Simulator</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%88%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">📈</span>
+        <div>
+          <h1>Invest-Live</h1>
+          <span class="tagline">Real prices. Real games. Fake money.</span>
+        </div>
+      </div>
+      <div class="networth">
+        <div class="nw-main">
+          <span class="nw-label">Net Worth</span>
+          <span class="nw-value" id="netWorth">$0.00</span>
+        </div>
+        <div class="nw-sub">
+          <span id="netWorthPL" class="pl">—</span>
+        </div>
+      </div>
+      <div class="status">
+        <span class="status-dot" id="statusDot" title="checking data providers…"></span>
+        <span id="statusText">connecting…</span>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="dashboard">Dashboard</button>
+      <button class="tab" data-tab="stocks">Stocks &amp; ETFs</button>
+      <button class="tab" data-tab="crypto">Crypto</button>
+      <button class="tab" data-tab="sports">Sports</button>
+      <button class="tab" data-tab="activity">Activity</button>
+    </nav>
+
+    <main>
+      <!-- DASHBOARD -->
+      <section class="panel active" id="tab-dashboard">
+        <div class="cards">
+          <div class="stat-card">
+            <span class="stat-label">Cash</span>
+            <span class="stat-value" id="cashValue">$0.00</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Invested (Market Value)</span>
+            <span class="stat-value" id="investedValue">$0.00</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Open Bets Stake</span>
+            <span class="stat-value" id="betsValue">$0.00</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Total P/L</span>
+            <span class="stat-value" id="totalPL">$0.00</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="block">
+            <div class="block-head">
+              <h2>Net Worth Over Time</h2>
+              <span class="hint">snapshots taken as you play</span>
+            </div>
+            <div id="nwChart" class="chart-wrap"></div>
+          </div>
+          <div class="block">
+            <div class="block-head"><h2>Holdings</h2></div>
+            <div id="holdingsList" class="list"></div>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-head"><h2>Open Sports Bets</h2></div>
+          <div id="openBets" class="list"></div>
+        </div>
+      </section>
+
+      <!-- STOCKS -->
+      <section class="panel" id="tab-stocks">
+        <div class="toolbar">
+          <div class="search">
+            <input id="stockSearch" placeholder="Search a company or ticker (e.g. Apple, AAPL, VOO)…" autocomplete="off" />
+            <div id="stockSearchResults" class="search-results"></div>
+          </div>
+          <button class="btn ghost" id="refreshStocks">↻ Refresh prices</button>
+        </div>
+        <p class="source-note">Live equity &amp; ETF prices via <strong>Yahoo Finance</strong> (Stooq fallback).</p>
+        <div id="stockTable" class="quote-table"></div>
+      </section>
+
+      <!-- CRYPTO -->
+      <section class="panel" id="tab-crypto">
+        <div class="toolbar">
+          <h2>Top Cryptocurrencies</h2>
+          <button class="btn ghost" id="refreshCrypto">↻ Refresh</button>
+        </div>
+        <p class="source-note">Live crypto market data via <strong>CoinGecko</strong>.</p>
+        <div id="cryptoTable" class="quote-table"></div>
+      </section>
+
+      <!-- SPORTS -->
+      <section class="panel" id="tab-sports">
+        <div class="toolbar">
+          <select id="leagueSelect" class="select"></select>
+          <button class="btn ghost" id="refreshSports">↻ Refresh games</button>
+        </div>
+        <p class="source-note">
+          Real fixtures, live scores, final results &amp; betting odds via <strong>ESPN</strong>.
+          Bets settle automatically from real outcomes.
+        </p>
+        <div id="gamesList" class="games"></div>
+      </section>
+
+      <!-- ACTIVITY -->
+      <section class="panel" id="tab-activity">
+        <div class="toolbar">
+          <h2>Activity Log</h2>
+          <button class="btn danger" id="resetGame">Reset game</button>
+        </div>
+        <div id="activityLog" class="list"></div>
+      </section>
+    </main>
+
+    <!-- Trade modal -->
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <div class="modal" id="modal"></div>
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

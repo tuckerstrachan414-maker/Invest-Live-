@@ -1,0 +1,16 @@
+{
+  "name": "invest-live",
+  "version": "1.0.0",
+  "description": "Live-market investment simulator: trade real stocks, crypto, and bet on real sports outcomes with virtual money using live data from reputable providers.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["investing", "simulator", "stocks", "crypto", "sports", "trading-game", "live-prices"],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
